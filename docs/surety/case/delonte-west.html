@@ -6,23 +6,22 @@
 <title>Delonte West — Surety</title>
 <meta name="description" content="Delonte West was a first-round pick who earned $16.2 million in NBA salary from 2004 to 2013, most of it on a three-year Cavaliers contract signed weeks before he left training camp for treatment and was diagnosed with bipolar disorder. A 2009 weapons arrest, a 2010 divorce and the 2011 lockout drained his savings; he sold nearly everything he owned, slept in the Mavericks&#x27; locker room, and was out of the league by 29. Photographs of him panhandling in 2016 and 2020 led Mark Cuban to pay for treatment in Florida. Arrests in 2021, 2024 and 2025, two of them ending with Narcan, were followed in January 2026 by release to a treatment facility; in March 2026 he announced 100 days of sobriety, and in August 2026 streamer N3on gave him $50,000 and a monetized channel. His is a mental-health story, not a fraud story, and it belongs here because nothing was structured to protect any of the money.">
 <link rel="canonical" href="https://narb.cc/surety/case/delonte-west">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Delonte West — Surety">
 <meta property="og:description" content="Delonte West was a first-round pick who earned $16.2 million in NBA salary from 2004 to 2013, most of it on a three-year Cavaliers contract signed weeks before he left training camp for treatment and was diagnosed with bipolar disorder. A 2009 weapons arrest, a 2010 divorce and the 2011 lockout drained his savings; he sold nearly everything he owned, slept in the Mavericks&#x27; locker room, and was out of the league by 29. Photographs of him panhandling in 2016 and 2020 led Mark Cuban to pay for treatment in Florida. Arrests in 2021, 2024 and 2025, two of them ending with Narcan, were followed in January 2026 by release to a treatment facility; in March 2026 he announced 100 days of sobriety, and in August 2026 streamer N3on gave him $50,000 and a monetized channel. His is a mental-health story, not a fraud story, and it belongs here because nothing was structured to protect any of the money.">
 <meta property="og:url" content="https://narb.cc/surety/case/delonte-west">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/3s3IYT75ZR0Ondh2PyqMZVM7W8.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/3s3IYT75ZR0Ondh2PyqMZVM7W8.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;

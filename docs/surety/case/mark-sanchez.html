@@ -6,23 +6,22 @@
 <title>Mark Sanchez — Surety</title>
 <meta name="description" content="Mark Sanchez, the fifth pick of the 2009 NFL Draft, earned roughly $66.3 million in NFL cash over ten seasons, most of it from a $50M rookie deal and a $40.5M Jets extension. In 2009 he hired RGT Capital Management adviser Ash Narayan, who arranged for his paychecks to be direct-deposited into accounts Narayan controlled and promised a conservative strategy. Instead, between 2010 and early 2016 Narayan moved more than $33 million of client money, including more than $7 million of Sanchez&#x27;s (reported as nearly $7.8 million), into The Ticket Reserve, an unprofitable company on whose board Narayan sat, often using forged signatures and collecting about $1.85 million in hidden finder&#x27;s fees. The SEC sued in May 2016, froze assets and put the company into receivership; Narayan consented to a judgment and industry bar, then pleaded guilty to wire fraud and a false tax return and was sentenced in November 2020 to 37 months and $18.8 million in restitution. How much Sanchez recovered is not public; he retired in 2019, worked as a Fox Sports analyst until November 2025, and as of September 2026 faces sentencing on an Indianapolis battery plea and a related civil suit.">
 <link rel="canonical" href="https://narb.cc/surety/case/mark-sanchez">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Mark Sanchez — Surety">
 <meta property="og:description" content="Mark Sanchez, the fifth pick of the 2009 NFL Draft, earned roughly $66.3 million in NFL cash over ten seasons, most of it from a $50M rookie deal and a $40.5M Jets extension. In 2009 he hired RGT Capital Management adviser Ash Narayan, who arranged for his paychecks to be direct-deposited into accounts Narayan controlled and promised a conservative strategy. Instead, between 2010 and early 2016 Narayan moved more than $33 million of client money, including more than $7 million of Sanchez&#x27;s (reported as nearly $7.8 million), into The Ticket Reserve, an unprofitable company on whose board Narayan sat, often using forged signatures and collecting about $1.85 million in hidden finder&#x27;s fees. The SEC sued in May 2016, froze assets and put the company into receivership; Narayan consented to a judgment and industry bar, then pleaded guilty to wire fraud and a false tax return and was sentenced in November 2020 to 37 months and $18.8 million in restitution. How much Sanchez recovered is not public; he retired in 2019, worked as a Fox Sports analyst until November 2025, and as of September 2026 faces sentencing on an Indianapolis battery plea and a related civil suit.">
 <meta property="og:url" content="https://narb.cc/surety/case/mark-sanchez">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/jyaNs49U61HMSdS03XvXtb4Ibs.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/jyaNs49U61HMSdS03XvXtb4Ibs.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;

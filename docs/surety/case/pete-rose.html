@@ -6,23 +6,22 @@
 <title>Pete Rose — Surety</title>
 <meta name="description" content="Pete Rose&#x27;s documented playing salary from 1967 to 1986 totals about $7.3 million, modest by later standards, and after baseball he built a large income from autograph shows that Sports Illustrated put at more than $1 million a year by 2014. His gambling on baseball, documented in the 1989 Dowd Report, ended his career with a lifetime ban, and the cash economy around his memorabilia and racetrack betting led to a 1990 guilty plea for hiding $354,968 of income; he paid $366,043 in taxes and penalties, a $50,000 fine, and served five months at the Marion prison camp. In 2004 the IRS filed a $973,693 lien for 1997-2002 taxes. Rose died in Las Vegas on September 30, 2024; MLB removed him from the ineligible list on May 13, 2025, making him eligible for a Hall of Fame committee vote in December 2027.">
 <link rel="canonical" href="https://narb.cc/surety/case/pete-rose">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Pete Rose — Surety">
 <meta property="og:description" content="Pete Rose&#x27;s documented playing salary from 1967 to 1986 totals about $7.3 million, modest by later standards, and after baseball he built a large income from autograph shows that Sports Illustrated put at more than $1 million a year by 2014. His gambling on baseball, documented in the 1989 Dowd Report, ended his career with a lifetime ban, and the cash economy around his memorabilia and racetrack betting led to a 1990 guilty plea for hiding $354,968 of income; he paid $366,043 in taxes and penalties, a $50,000 fine, and served five months at the Marion prison camp. In 2004 the IRS filed a $973,693 lien for 1997-2002 taxes. Rose died in Las Vegas on September 30, 2024; MLB removed him from the ineligible list on May 13, 2025, making him eligible for a Hall of Fame committee vote in December 2027.">
 <meta property="og:url" content="https://narb.cc/surety/case/pete-rose">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/L6cKSD8zMd3qF7G1980CJF5xnlo.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/L6cKSD8zMd3qF7G1980CJF5xnlo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;

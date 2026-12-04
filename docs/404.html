@@ -12,24 +12,24 @@
 <meta property="og:title" content="Page not found | narb">
 <meta property="og:description" content="This page could not be found on narb.cc.">
 <meta property="og:url" content="https://narb.cc/">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/media/og/narb.jpg">
+<meta property="og:image" content="https://narb.cc/media/og/narb.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#010517">
-<link rel="preload" href="/narb-site/media/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/narb-site/media/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/narb-site/assets/site.css?v=7889d368">
+<link rel="preload" href="/media/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/media/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=7889d368">
 <script>
 (function () {
-  var base = "/narb-site";
+  var base = "";
   if (location.pathname.indexOf(base + '/surety/') !== 0) return;
   document.documentElement.className += ' surety-mode';
   document.addEventListener('DOMContentLoaded', function () {
     var box = document.querySelector('.surety-fallback');
     box.hidden = false;
-    box.innerHTML = "<iframe id=\"surety\" title=\"Surety case files\" src=\"/narb-site/surety/app.html\" allow=\"clipboard-write\"></iframe>";
+    box.innerHTML = "<iframe id=\"surety\" title=\"Surety case files\" src=\"/surety/app.html\" allow=\"clipboard-write\"></iframe>";
     var frame = document.getElementById('surety');
     var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
     function current() {
@@ -40,7 +40,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;
@@ -62,8 +62,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="/narb-site/" aria-label="narb, home"><img src="/narb-site/media/narb-wordmark.png" alt="narb" width="480" height="161"></a>
-    <nav class="main-nav" aria-label="Main"><a href="/narb-site/#platforms">Platforms</a><a href="/narb-site/#news">News</a><a href="/narb-site/#contact">Contact</a></nav>
+    <a class="brand" href="/" aria-label="narb, home"><img src="/media/narb-wordmark.png" alt="narb" width="480" height="161"></a>
+    <nav class="main-nav" aria-label="Main"><a href="/#platforms">Platforms</a><a href="/#news">News</a><a href="/#contact">Contact</a></nav>
   </div>
 </header>
 <main id="main">
@@ -72,9 +72,9 @@
   <h1>We couldn’t find that page.</h1>
   <p>It may have moved when narb.cc left Framer. Try one of these instead:</p>
   <ul class="link-list">
-    <li><a href="/narb-site/">narb home</a></li>
-    <li><a href="/narb-site/#platforms">Our platforms</a></li>
-    <li><a href="/narb-site/surety">Surety case files</a></li>
+    <li><a href="/">narb home</a></li>
+    <li><a href="/#platforms">Our platforms</a></li>
+    <li><a href="/surety">Surety case files</a></li>
     <li><a href="https://trynexus.cc/">Nexus at trynexus.cc</a></li>
     <li><a href="mailto:support@narb.cc">Email support@narb.cc</a></li>
   </ul>
@@ -83,8 +83,8 @@
 </main>
 <footer class="site-footer" id="contact">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><a href="/narb-site/" aria-label="narb, home"><img src="/narb-site/media/narb-wordmark-dark.png" alt="narb" width="480" height="161"></a></div>
-    <nav class="footer-nav" aria-label="Footer"><ul><li><a href="/narb-site/">Home</a></li><li><a href="/narb-site/#platforms">Platforms</a></li><li><a href="/narb-site/#news">News</a></li><li><a href="/narb-site/surety">Surety</a></li><li><a href="/narb-site/disclaimer">Disclaimer</a></li></ul></nav>
+    <div class="footer-brand"><a href="/" aria-label="narb, home"><img src="/media/narb-wordmark-dark.png" alt="narb" width="480" height="161"></a></div>
+    <nav class="footer-nav" aria-label="Footer"><ul><li><a href="/">Home</a></li><li><a href="/#platforms">Platforms</a></li><li><a href="/#news">News</a></li><li><a href="/surety">Surety</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></nav>
     <div class="footer-contact">
       <h2 class="footer-title">Contact us to explore partnerships, collaborations, or simply to say hello.</h2>
       <div class="footer-cols">
@@ -95,9 +95,9 @@
   </div>
   <div class="wrap footer-bottom">
     <p>© 2026 Narb LLC. All rights reserved.</p>
-    <p class="footer-legal"><a href="https://trynexus.cc/privacy">Nexus privacy</a><a href="https://trynexus.cc/terms">Nexus terms</a><a href="/narb-site/disclaimer">Disclaimer</a></p>
+    <p class="footer-legal"><a href="https://trynexus.cc/privacy">Nexus privacy</a><a href="https://trynexus.cc/terms">Nexus terms</a><a href="/disclaimer">Disclaimer</a></p>
   </div>
 </footer>
-<script src="/narb-site/assets/site.js?v=7889d368" defer></script>
+<script src="/assets/site.js?v=7889d368" defer></script>
 </body>
 </html>

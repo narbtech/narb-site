@@ -6,23 +6,22 @@
 <title>Antonio Brown — Surety</title>
 <meta name="description" content="Antonio Brown earned roughly $88 million from the Steelers, Raiders, Patriots and Buccaneers, most of it under a 2017 extension that made him the league&#x27;s highest-paid receiver. After 2019 he walked away from $30 million in Raiders guarantees, settled a withheld $9 million Patriots bonus for $5 million, and let two lawsuits go to default: a $1.2 million assault judgment to a moving-truck driver and a $1.095 million judgment to a jeweler. His arena football team was expelled from its league in 2023 over missed payments. In May 2024 he filed Chapter 11 listing under $50,000 in assets and $2.93 million in debt; the assault judgment was ruled non-dischargeable, the case was converted to Chapter 7 in May 2025 after the trustee found undisclosed transfers and three uninsured Florida properties worth over $10 million, and a December 2025 settlement put his Odessa estate up for sale, with a $4 million buyer under court review in April 2026.">
 <link rel="canonical" href="https://narb.cc/surety/case/antonio-brown">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Antonio Brown — Surety">
 <meta property="og:description" content="Antonio Brown earned roughly $88 million from the Steelers, Raiders, Patriots and Buccaneers, most of it under a 2017 extension that made him the league&#x27;s highest-paid receiver. After 2019 he walked away from $30 million in Raiders guarantees, settled a withheld $9 million Patriots bonus for $5 million, and let two lawsuits go to default: a $1.2 million assault judgment to a moving-truck driver and a $1.095 million judgment to a jeweler. His arena football team was expelled from its league in 2023 over missed payments. In May 2024 he filed Chapter 11 listing under $50,000 in assets and $2.93 million in debt; the assault judgment was ruled non-dischargeable, the case was converted to Chapter 7 in May 2025 after the trustee found undisclosed transfers and three uninsured Florida properties worth over $10 million, and a December 2025 settlement put his Odessa estate up for sale, with a $4 million buyer under court review in April 2026.">
 <meta property="og:url" content="https://narb.cc/surety/case/antonio-brown">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/DqhfXTBPdZHj2ANYxLU0ArVW2Uo.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/DqhfXTBPdZHj2ANYxLU0ArVW2Uo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;

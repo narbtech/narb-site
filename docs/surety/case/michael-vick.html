@@ -6,23 +6,22 @@
 <title>Michael Vick — Surety</title>
 <meta name="description" content="Vick earned $118.6 million in NFL cash but only $61.4 million of it before his 2007 dogfighting conviction ended his Falcons deal, cost him every endorsement, and triggered a 23-month sentence with $928,073 restitution. Loans, personal guarantees, real estate, planes and a $19.97 million bonus-recovery award (later cut to $3.75 million and settled at $6.5 million) pushed him into Chapter 11 in July 2008 with roughly $20.4 million of liabilities against $16 million of assets. Judge Santoro rejected his first plan, then confirmed one in August 2009 that sold about $9 million of property, limited him to $300,000 a year, required a financial planner and tied creditor payments to income tiers. Earning about $49 million with the Eagles and Jets, Vick repaid about $17.4 million by November 2017. He now coaches Norfolk State on a $400,000 salary.">
 <link rel="canonical" href="https://narb.cc/surety/case/michael-vick">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Michael Vick — Surety">
 <meta property="og:description" content="Vick earned $118.6 million in NFL cash but only $61.4 million of it before his 2007 dogfighting conviction ended his Falcons deal, cost him every endorsement, and triggered a 23-month sentence with $928,073 restitution. Loans, personal guarantees, real estate, planes and a $19.97 million bonus-recovery award (later cut to $3.75 million and settled at $6.5 million) pushed him into Chapter 11 in July 2008 with roughly $20.4 million of liabilities against $16 million of assets. Judge Santoro rejected his first plan, then confirmed one in August 2009 that sold about $9 million of property, limited him to $300,000 a year, required a financial planner and tied creditor payments to income tiers. Earning about $49 million with the Eagles and Jets, Vick repaid about $17.4 million by November 2017. He now coaches Norfolk State on a $400,000 salary.">
 <meta property="og:url" content="https://narb.cc/surety/case/michael-vick">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/RhABGPXcUQNPvIlQQawCdr8jSs.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/RhABGPXcUQNPvIlQQawCdr8jSs.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;

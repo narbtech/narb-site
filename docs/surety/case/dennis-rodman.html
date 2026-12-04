@@ -6,23 +6,22 @@
 <title>Dennis Rodman — Surety</title>
 <meta name="description" content="Dennis Rodman earned roughly $27 million in NBA salary and, after retiring, more than $1 million a year from appearances and reality TV. From the mid-2000s he let Peggy Ann Fulford, who falsely claimed Harvard degrees, take power of attorney and control of his accounts at no fee. Bills went unpaid: a $5 million life policy lapsed, utilities were shut off, California filed tax liens, and by 2012 his ex-wife claimed $808,935 in unpaid child support, leading to two contempt findings and a $500,000 settlement. Rodman&#x27;s 2019 lawsuit said Fulford took $1.86 million from him between 2010 and 2015; she pleaded guilty in 2018, received 10 years and a $5.79 million restitution order covering four athletes, and was released in November 2023. No recovery to Rodman has been documented.">
 <link rel="canonical" href="https://narb.cc/surety/case/dennis-rodman">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Dennis Rodman — Surety">
 <meta property="og:description" content="Dennis Rodman earned roughly $27 million in NBA salary and, after retiring, more than $1 million a year from appearances and reality TV. From the mid-2000s he let Peggy Ann Fulford, who falsely claimed Harvard degrees, take power of attorney and control of his accounts at no fee. Bills went unpaid: a $5 million life policy lapsed, utilities were shut off, California filed tax liens, and by 2012 his ex-wife claimed $808,935 in unpaid child support, leading to two contempt findings and a $500,000 settlement. Rodman&#x27;s 2019 lawsuit said Fulford took $1.86 million from him between 2010 and 2015; she pleaded guilty in 2018, received 10 years and a $5.79 million restitution order covering four athletes, and was released in November 2023. No recovery to Rodman has been documented.">
 <meta property="og:url" content="https://narb.cc/surety/case/dennis-rodman">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/PRrNGlG2gIVxno1S91VSCrPYNi0.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/PRrNGlG2gIVxno1S91VSCrPYNi0.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;

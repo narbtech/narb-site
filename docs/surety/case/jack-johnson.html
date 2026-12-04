@@ -6,23 +6,22 @@
 <title>Jack Johnson — Surety</title>
 <meta name="description" content="Johnson fired his agent in 2008 and gave his mother a power of attorney over his finances. In spring 2011 his parents took a series of loans in his name at 12 to 24 percent and bought a California house he did not know about; the Columbus Dispatch counted as many as 18 loans and at least $15 million borrowed against his future earnings. He filed Chapter 11 in 2014 with about $8,500 in the bank, and his confirmed plan paid creditors $2.8 million, roughly 35 percent of what they claimed, plus a slice of his next contract. He kept playing through 2025 and reached a Stanley Cup Final.">
 <link rel="canonical" href="https://narb.cc/surety/case/jack-johnson">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="narb">
 <meta property="og:title" content="Jack Johnson — Surety">
 <meta property="og:description" content="Johnson fired his agent in 2008 and gave his mother a power of attorney over his finances. In spring 2011 his parents took a series of loans in his name at 12 to 24 percent and bought a California house he did not know about; the Columbus Dispatch counted as many as 18 loans and at least $15 million borrowed against his future earnings. He filed Chapter 11 in 2014 with about $8,500 in the bank, and his confirmed plan paid creditors $2.8 million, roughly 35 percent of what they claimed, plus a slice of his next contract. He kept playing through 2025 and reached a Stanley Cup Final.">
 <meta property="og:url" content="https://narb.cc/surety/case/jack-johnson">
-<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/4vifULQGuvegLKTVJABw38dLqM.jpg">
+<meta property="og:image" content="https://narb.cc/surety/img/4vifULQGuvegLKTVJABw38dLqM.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
-<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#0f3beb">
 <style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
 </head>
 <body>
-<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
-<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<iframe id="surety" title="Surety case files" src="/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/">Back to narb</a></p></noscript>
 <script>
 (function () {
     var frame = document.getElementById('surety');
@@ -35,7 +34,7 @@
     window.addEventListener('message', function (e) {
       if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
       if (e.data.type === 'route' && ok.test(e.data.route)) {
-        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        var path = "" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
         if (location.pathname !== path) history.pushState({}, '', path);
       }
       if (e.data.title) document.title = e.data.title;
