@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evander Holyfield — Surety</title>
+<meta name="description" content="Holyfield&#x27;s purses ran from $20 million for Foreman (1991) to $35 million for the Tyson rematch (1997) and $20 million for Lewis (1999), for a reported career total of about $230 million ($200M-$248M depending on source). The money went into a 54,000-square-foot, 235-acre estate that cost about $1 million a year to run, a record label and a restaurant that reportedly lost some $13 million combined, three divorces, and support for 11 children with six women. He defaulted on a $10 million Washington Mutual loan in 2008, staved off auctions in 2008 and 2009, and in March 2012 the lender&#x27;s successor JPMorgan Chase took the house on a $7.5 million bid against more than $14 million owed; Rick Ross bought it from the bank in 2014 for a reported $5.8 million. In September 2012 he was held in contempt over $563,900 in back support for his daughter Emani, and in November 2012 he sold roughly 450 pieces of memorabilia through Julien&#x27;s Auctions. No bankruptcy filing was ever reported (&#x27;bankrupt&#x27; in some headlines is colloquial); he has since earned from appearances, a reported $4-5 million Triller exhibition in 2021, and lives in Fayette County, Georgia.">
+<link rel="canonical" href="https://narb.cc/surety/case/evander-holyfield">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Evander Holyfield — Surety">
+<meta property="og:description" content="Holyfield&#x27;s purses ran from $20 million for Foreman (1991) to $35 million for the Tyson rematch (1997) and $20 million for Lewis (1999), for a reported career total of about $230 million ($200M-$248M depending on source). The money went into a 54,000-square-foot, 235-acre estate that cost about $1 million a year to run, a record label and a restaurant that reportedly lost some $13 million combined, three divorces, and support for 11 children with six women. He defaulted on a $10 million Washington Mutual loan in 2008, staved off auctions in 2008 and 2009, and in March 2012 the lender&#x27;s successor JPMorgan Chase took the house on a $7.5 million bid against more than $14 million owed; Rick Ross bought it from the bank in 2014 for a reported $5.8 million. In September 2012 he was held in contempt over $563,900 in back support for his daughter Emani, and in November 2012 he sold roughly 450 pieces of memorabilia through Julien&#x27;s Auctions. No bankruptcy filing was ever reported (&#x27;bankrupt&#x27; in some headlines is colloquial); he has since earned from appearances, a reported $4-5 million Triller exhibition in 2021, and lives in Fayette County, Georgia.">
+<meta property="og:url" content="https://narb.cc/surety/case/evander-holyfield">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/0A0quTsMMTfilM2i9HnWcwuZgG8.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

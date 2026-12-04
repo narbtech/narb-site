@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tim Duncan — Surety</title>
+<meta name="description" content="Duncan earned about $245 million in Spurs salary over 19 seasons. His longtime adviser Charles Banks steered him into Gameday Entertainment, a merchandising company Banks controlled, first with a $7.5 million loan in 2012 and then, during the 2013 NBA Finals, with signature pages that Banks said would cut his exposure but actually guaranteed a new $6 million bank loan. Gameday collapsed and Banks kept commissions and loan proceeds for himself. Banks pleaded guilty in 2017, was sentenced to 48 months and $7.5 million restitution, lost his appeal in 2018, and was barred by the SEC. Duncan accepted the $7.5 million restitution to settle his civil claims; his broader claim of more than $20 million in losses was never adjudicated.">
+<link rel="canonical" href="https://narb.cc/surety/case/tim-duncan">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Tim Duncan — Surety">
+<meta property="og:description" content="Duncan earned about $245 million in Spurs salary over 19 seasons. His longtime adviser Charles Banks steered him into Gameday Entertainment, a merchandising company Banks controlled, first with a $7.5 million loan in 2012 and then, during the 2013 NBA Finals, with signature pages that Banks said would cut his exposure but actually guaranteed a new $6 million bank loan. Gameday collapsed and Banks kept commissions and loan proceeds for himself. Banks pleaded guilty in 2017, was sentenced to 48 months and $7.5 million restitution, lost his appeal in 2018, and was barred by the SEC. Duncan accepted the $7.5 million restitution to settle his civil claims; his broader claim of more than $20 million in losses was never adjudicated.">
+<meta property="og:url" content="https://narb.cc/surety/case/tim-duncan">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/83GADV9YilCEp2kQyyQbiFbaE.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

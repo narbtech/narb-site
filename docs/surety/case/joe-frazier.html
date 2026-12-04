@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joe Frazier — Surety</title>
+<meta name="description" content="This figure covers one competition or bout. It is gross prize or purse information, not career earnings or after-tax savings.">
+<link rel="canonical" href="https://narb.cc/surety/case/joe-frazier">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Joe Frazier — Surety">
+<meta property="og:description" content="This figure covers one competition or bout. It is gross prize or purse information, not career earnings or after-tax savings.">
+<meta property="og:url" content="https://narb.cc/surety/case/joe-frazier">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/ipnm7dDvkalwrJBwDtAJdxEM.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

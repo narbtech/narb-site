@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marion Jones — Surety</title>
+<meta name="description" content="At her peak Jones earned $70,000-$80,000 a race plus at least $1 million a year in bonuses and endorsements. After the 2003 BALCO raid her income collapsed while legal bills mounted; in 2006 a bank foreclosed on her $2.5M North Carolina home, she sold two other houses to pay bills, and a coach won a $240,000 judgment against her. In 2005 her partner Tim Montgomery and associates ran a roughly $5M counterfeit-check scheme; a $25,000 check from the proceeds went into her account and a $200,000 counterfeit check into their joint business account. She pleaded guilty in October 2007 to lying to agents about the checks and about steroid use, served six months in 2008, and had all results since September 2000 annulled with a demand to repay about $700,000 in prize money. She later played two WNBA seasons and has not been reported to have repaid the IAAF.">
+<link rel="canonical" href="https://narb.cc/surety/case/marion-jones">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Marion Jones — Surety">
+<meta property="og:description" content="At her peak Jones earned $70,000-$80,000 a race plus at least $1 million a year in bonuses and endorsements. After the 2003 BALCO raid her income collapsed while legal bills mounted; in 2006 a bank foreclosed on her $2.5M North Carolina home, she sold two other houses to pay bills, and a coach won a $240,000 judgment against her. In 2005 her partner Tim Montgomery and associates ran a roughly $5M counterfeit-check scheme; a $25,000 check from the proceeds went into her account and a $200,000 counterfeit check into their joint business account. She pleaded guilty in October 2007 to lying to agents about the checks and about steroid use, served six months in 2008, and had all results since September 2000 annulled with a demand to repay about $700,000 in prize money. She later played two WNBA seasons and has not been reported to have repaid the IAAF.">
+<meta property="og:url" content="https://narb.cc/surety/case/marion-jones">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/uM2eT7xsXt3Vc7R4PkH9kFrMoQo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

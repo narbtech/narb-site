@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kevin Garnett — Surety</title>
+<meta name="description" content="Garnett earned roughly $344 million in NBA salary from 1995 to 2017. Charles Banks, his wealth manager and friend, ran Hammer Holdings LLC, a venture Garnett believed was a 50-50 partnership; Garnett contributed about $57 million against Banks&#x27;s $2.5 million, and Banks allegedly moved more than $14 million of Garnett&#x27;s money into it, borrowed nearly $8 million for himself, and spent Hammer funds on jets, mortgages and failed side investments. Garnett only investigated after Banks was imprisoned in 2017 for defrauding Tim Duncan. His 2018 malpractice suit against accountant Michael Wertheim and Welenken CPAs survived a motion to dismiss and was then dismissed by agreement in July 2019; a parallel Hammer Holdings case against Banks was sealed and sent to arbitration. Separately, he repaid at least $1.98 million on a $6 million Comerica loan guarantee tied to Banks&#x27;s Gameday company. He remains financially active, with a $120 million net worth estimate and a 2026 business role with the Timberwolves.">
+<link rel="canonical" href="https://narb.cc/surety/case/kevin-garnett">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Kevin Garnett — Surety">
+<meta property="og:description" content="Garnett earned roughly $344 million in NBA salary from 1995 to 2017. Charles Banks, his wealth manager and friend, ran Hammer Holdings LLC, a venture Garnett believed was a 50-50 partnership; Garnett contributed about $57 million against Banks&#x27;s $2.5 million, and Banks allegedly moved more than $14 million of Garnett&#x27;s money into it, borrowed nearly $8 million for himself, and spent Hammer funds on jets, mortgages and failed side investments. Garnett only investigated after Banks was imprisoned in 2017 for defrauding Tim Duncan. His 2018 malpractice suit against accountant Michael Wertheim and Welenken CPAs survived a motion to dismiss and was then dismissed by agreement in July 2019; a parallel Hammer Holdings case against Banks was sealed and sent to arbitration. Separately, he repaid at least $1.98 million on a $6 million Comerica loan guarantee tied to Banks&#x27;s Gameday company. He remains financially active, with a $120 million net worth estimate and a 2026 business role with the Timberwolves.">
+<meta property="og:url" content="https://narb.cc/surety/case/kevin-garnett">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/SeCf0x1inChbeoAxxcX3BZRMJ0.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

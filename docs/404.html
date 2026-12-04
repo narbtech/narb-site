@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | narb</title>
+<meta name="description" content="This page could not be found on narb.cc.">
+<link rel="canonical" href="https://narb.cc/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Page not found | narb">
+<meta property="og:description" content="This page could not be found on narb.cc.">
+<meta property="og:url" content="https://narb.cc/">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/media/og/narb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#010517">
+<link rel="preload" href="/narb-site/media/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/narb-site/media/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/narb-site/assets/site.css?v=7889d368">
+<script>
+(function () {
+  var base = "/narb-site";
+  if (location.pathname.indexOf(base + '/surety/') !== 0) return;
+  document.documentElement.className += ' surety-mode';
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('.surety-fallback');
+    box.hidden = false;
+    box.innerHTML = "<iframe id=\"surety\" title=\"Surety case files\" src=\"/narb-site/surety/app.html\" allow=\"clipboard-write\"></iframe>";
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/narb-site/" aria-label="narb, home"><img src="/narb-site/media/narb-wordmark.png" alt="narb" width="480" height="161"></a>
+    <nav class="main-nav" aria-label="Main"><a href="/narb-site/#platforms">Platforms</a><a href="/narb-site/#news">News</a><a href="/narb-site/#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc wrap not-found">
+  <p class="label">404</p>
+  <h1>We couldn’t find that page.</h1>
+  <p>It may have moved when narb.cc left Framer. Try one of these instead:</p>
+  <ul class="link-list">
+    <li><a href="/narb-site/">narb home</a></li>
+    <li><a href="/narb-site/#platforms">Our platforms</a></li>
+    <li><a href="/narb-site/surety">Surety case files</a></li>
+    <li><a href="https://trynexus.cc/">Nexus at trynexus.cc</a></li>
+    <li><a href="mailto:support@narb.cc">Email support@narb.cc</a></li>
+  </ul>
+</div>
+<div class="surety-fallback" hidden></div>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div class="footer-brand"><a href="/narb-site/" aria-label="narb, home"><img src="/narb-site/media/narb-wordmark-dark.png" alt="narb" width="480" height="161"></a></div>
+    <nav class="footer-nav" aria-label="Footer"><ul><li><a href="/narb-site/">Home</a></li><li><a href="/narb-site/#platforms">Platforms</a></li><li><a href="/narb-site/#news">News</a></li><li><a href="/narb-site/surety">Surety</a></li><li><a href="/narb-site/disclaimer">Disclaimer</a></li></ul></nav>
+    <div class="footer-contact">
+      <h2 class="footer-title">Contact us to explore partnerships, collaborations, or simply to say hello.</h2>
+      <div class="footer-cols">
+        <div><h3>Address</h3><p>Narb LLC<br>16192 Coastal Hwy<br>Lewes, DE 19958</p></div>
+        <div><h3>Contact</h3><p><a href="mailto:support@narb.cc">support@narb.cc</a><br><a href="https://www.linkedin.com/company/narbtechnology">LinkedIn</a></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Narb LLC. All rights reserved.</p>
+    <p class="footer-legal"><a href="https://trynexus.cc/privacy">Nexus privacy</a><a href="https://trynexus.cc/terms">Nexus terms</a><a href="/narb-site/disclaimer">Disclaimer</a></p>
+  </div>
+</footer>
+<script src="/narb-site/assets/site.js?v=7889d368" defer></script>
+</body>
+</html>

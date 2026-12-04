@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lenny Dykstra — Surety</title>
+<meta name="description" content="Dykstra earned $36.5M in salary with the Mets and Phillies and built a car-wash business he sold in 2007. He then bought Wayne Gretzky&#x27;s Thousand Oaks estate for $17.5-18.5M with a Washington Mutual loan, launched The Players Club magazine and a jet-charter venture in 2008, and told ESPN in April 2009 he was worth $60M. On 7 July 2009 he filed Chapter 11 listing under $50,000 in assets and $10-50M in debts (about $31M as reported), with JPMorgan owed $12.9M and Bank of America $4.2M; the case became a Chapter 7 liquidation and the mansion sold at auction for $760,712 subject to a $13.5M mortgage. He then sold furnishings, a $50,000 sink and memorabilia out of the estate, pleaded guilty in July 2012 to bankruptcy fraud, concealment and money laundering, and was sentenced to 6.5 months plus $200,000 restitution, served concurrently with a three-year state term for grand theft auto. He was released in June 2013 and has faced further arrests, most recently on 1 January 2026 in Pennsylvania.">
+<link rel="canonical" href="https://narb.cc/surety/case/lenny-dykstra">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Lenny Dykstra — Surety">
+<meta property="og:description" content="Dykstra earned $36.5M in salary with the Mets and Phillies and built a car-wash business he sold in 2007. He then bought Wayne Gretzky&#x27;s Thousand Oaks estate for $17.5-18.5M with a Washington Mutual loan, launched The Players Club magazine and a jet-charter venture in 2008, and told ESPN in April 2009 he was worth $60M. On 7 July 2009 he filed Chapter 11 listing under $50,000 in assets and $10-50M in debts (about $31M as reported), with JPMorgan owed $12.9M and Bank of America $4.2M; the case became a Chapter 7 liquidation and the mansion sold at auction for $760,712 subject to a $13.5M mortgage. He then sold furnishings, a $50,000 sink and memorabilia out of the estate, pleaded guilty in July 2012 to bankruptcy fraud, concealment and money laundering, and was sentenced to 6.5 months plus $200,000 restitution, served concurrently with a three-year state term for grand theft auto. He was released in June 2013 and has faced further arrests, most recently on 1 January 2026 in Pennsylvania.">
+<meta property="og:url" content="https://narb.cc/surety/case/lenny-dykstra">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/JsaOoihe3HHwih1b6oCnSoe0NKY.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

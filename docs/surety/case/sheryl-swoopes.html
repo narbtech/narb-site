@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sheryl Swoopes — Surety</title>
+<meta name="description" content="Swoopes&#x27;s income was modest by men&#x27;s-league standards: a $50,000 WNBA salary plus a $150,000 league marketing contract in 1997, a first Nike deal she puts at about $175,000, and unpublished overseas wages, for a lifetime total she estimates at roughly $5 million. Bad investments, advisers she did not supervise, unpaid taxes and free spending led to a June 2004 Chapter 13 filing showing $711,050 of debt. After the Storm cut her in 2009 she could not pay rent or a Lubbock storage unit, whose contents, including her diploma and Olympic jerseys, were auctioned. She rebuilt through coaching (Loyola Chicago 2013-16, Texas Tech), broadcasting and a WNBA podcast, entered the Hall of Fame in 2016 and again in 2026 with the 1996 Olympic team, and today attributes the collapse to herself rather than to any single fraud.">
+<link rel="canonical" href="https://narb.cc/surety/case/sheryl-swoopes">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Sheryl Swoopes — Surety">
+<meta property="og:description" content="Swoopes&#x27;s income was modest by men&#x27;s-league standards: a $50,000 WNBA salary plus a $150,000 league marketing contract in 1997, a first Nike deal she puts at about $175,000, and unpublished overseas wages, for a lifetime total she estimates at roughly $5 million. Bad investments, advisers she did not supervise, unpaid taxes and free spending led to a June 2004 Chapter 13 filing showing $711,050 of debt. After the Storm cut her in 2009 she could not pay rent or a Lubbock storage unit, whose contents, including her diploma and Olympic jerseys, were auctioned. She rebuilt through coaching (Loyola Chicago 2013-16, Texas Tech), broadcasting and a WNBA podcast, entered the Hall of Fame in 2016 and again in 2026 with the 1996 Olympic team, and today attributes the collapse to herself rather than to any single fraud.">
+<meta property="og:url" content="https://narb.cc/surety/case/sheryl-swoopes">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/snLneSdKlkX5L9fQ2JqPuwvlso.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>

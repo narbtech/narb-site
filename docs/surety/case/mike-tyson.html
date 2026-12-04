@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mike Tyson — Surety</title>
+<meta name="description" content="Tyson was the highest-paid boxer of his era, with record purses of $22M (Spinks, 1988), $30M (Holyfield II, 1997) and about $140M across six fights in 1995-97; AP put his ring earnings at $300M and the Washington Post at $400M. The money left through unrestrained spending documented in court filings (cars, jewelry, five homes, tigers, a $400K-a-month lifestyle), fees and contracts he alleged Don King used to defraud him, unpaid taxes to the IRS, Britain and five states, and a $9M divorce obligation to Monica Turner. On August 1, 2003 he filed Chapter 11 in Manhattan with about $27M in scheduled debts that grew to $38.4M and $1,250 in cash; the 2004 plan required him to sell his homes, hand 50% of fight income to creditors and drop his $100M King suit for $14M paid to the creditors&#x27; trust. The bankruptcy judge later called the outcome &#x27;a knockout success&#x27;, but Tyson still told The View in 2010 he was &#x27;totally destitute and broke&#x27;. Since then a one-man show, the Tyson 2.0 cannabis brand, a podcast and a reported ~$20M Netflix exhibition against Jake Paul have rebuilt his finances to an estimated (unverified) $30M net worth.">
+<link rel="canonical" href="https://narb.cc/surety/case/mike-tyson">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="narb">
+<meta property="og:title" content="Mike Tyson — Surety">
+<meta property="og:description" content="Tyson was the highest-paid boxer of his era, with record purses of $22M (Spinks, 1988), $30M (Holyfield II, 1997) and about $140M across six fights in 1995-97; AP put his ring earnings at $300M and the Washington Post at $400M. The money left through unrestrained spending documented in court filings (cars, jewelry, five homes, tigers, a $400K-a-month lifestyle), fees and contracts he alleged Don King used to defraud him, unpaid taxes to the IRS, Britain and five states, and a $9M divorce obligation to Monica Turner. On August 1, 2003 he filed Chapter 11 in Manhattan with about $27M in scheduled debts that grew to $38.4M and $1,250 in cash; the 2004 plan required him to sell his homes, hand 50% of fight income to creditors and drop his $100M King suit for $14M paid to the creditors&#x27; trust. The bankruptcy judge later called the outcome &#x27;a knockout success&#x27;, but Tyson still told The View in 2010 he was &#x27;totally destitute and broke&#x27;. Since then a one-man show, the Tyson 2.0 cannabis brand, a podcast and a reported ~$20M Netflix exhibition against Jake Paul have rebuilt his finances to an estimated (unverified) $30M net worth.">
+<meta property="og:url" content="https://narb.cc/surety/case/mike-tyson">
+<meta property="og:image" content="https://narbtech.github.io/narb-site/surety/img/FtjdzQuvtBtVJvQu5KvsRjbiCg.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/narb-site/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/narb-site/media/favicon-32.png">
+<link rel="apple-touch-icon" href="/narb-site/media/apple-touch-icon.png">
+<meta name="theme-color" content="#0f3beb">
+<style>html,body{margin:0;height:100%;background:#fff}#surety{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+</head>
+<body>
+<iframe id="surety" title="Surety case files" src="/narb-site/surety/app.html" allow="clipboard-write"></iframe>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;margin:2rem">Surety needs JavaScript. <a href="/narb-site/">Back to narb</a></p></noscript>
+<script>
+(function () {
+    var frame = document.getElementById('surety');
+    var ok = /^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+    function current() {
+      var p = location.pathname, i = p.indexOf('/surety');
+      var r = i < 0 ? '' : p.slice(i + 7).replace(/^\/+|\/+$/g, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+      return r || 'shop';
+    }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== location.origin || !e.data || !e.data.surety) return;
+      if (e.data.type === 'route' && ok.test(e.data.route)) {
+        var path = "/narb-site" + (e.data.route === 'shop' ? '/surety' : '/surety/' + e.data.route);
+        if (location.pathname !== path) history.pushState({}, '', path);
+      }
+      if (e.data.title) document.title = e.data.title;
+    });
+    window.addEventListener('popstate', function () {
+      var w = frame.contentWindow, r = current();
+      if (typeof w.navigateSurety === 'function') {
+        w.navigateSurety(r, false);
+        document.title = frame.contentDocument.title;
+      } else {
+        w.postMessage({ surety: true, type: 'navigate', route: r }, location.origin);
+      }
+    });
+})();
+</script>
+</body>
+</html>
