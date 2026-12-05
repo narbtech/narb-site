@@ -31,20 +31,40 @@ def read(path):
 
 
 def image_size(path):
+    if path.endswith('.svg'):
+        tag = read(path)[:400]
+        w, h = re.search(r'width="([\d.]+)"', tag), re.search(r'height="([\d.]+)"', tag)
+        return float(w.group(1)), float(h.group(1))
     from PIL import Image
     with Image.open(os.path.join(ROOT, path)) as im:
         return im.size
+
+
+def split_text(text):
+    """Each letter in its own span, for the letter-by-letter entrance the original site had.
+    Words stay together so lines still wrap between words."""
+    words, i = [], 0
+    for word in text.split(' '):
+        words.append('<span class="w">' + ''.join(f'<span class="c" style="--i:{i + k}">{esc(ch)}</span>'
+                                                  for k, ch in enumerate(word)) + '</span>')
+        i += len(word)
+    return ' '.join(words)
+
+
+def split_heading(tag, text, attrs=''):
+    """A heading that reads normally to screen readers and animates letter by letter on screen."""
+    return (f'<{tag} {attrs}><span class="sr">{esc(text)}</span>'
+            f'<span class="split-text" aria-hidden="true">{split_text(text)}</span></{tag}>')
 
 
 ICON_ARROW_UP = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" '
                  'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ICON_ARROW_RIGHT = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" '
                     'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-ICON_LINKEDIN = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57'
-                 'c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 '
-                 '3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9'
-                 'h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73'
-                 'C24 .77 23.2 0 22.22 0z"/></svg>')
+ICON_LINKEDIN = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="18.5" height="18.5" '
+                         'rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.75 10.25v6.5M7.75 7.3v.05M11.25 16.75v-6.5'
+                         'm0 3c0-1.8 1.05-3.1 2.6-3.1 1.55 0 2.4 1.05 2.4 3.05v3.55" fill="none" stroke="currentColor" stroke-width="1.5" '
+                         'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg>'
 
@@ -120,10 +140,13 @@ class Site:
         fonts = ''.join(f'<link rel="preload" href="{self.u("/media/fonts/" + f)}" as="font" type="font/woff2" crossorigin>\n'
                         for f in ('Geist-Regular.woff2', 'Geist-Medium.woff2'))
         ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ''
-        extra = (f'<meta name="theme-color" content="#010517">\n{fonts}'
+        motion = ("<script>document.documentElement.classList.add('js');"
+                  "setTimeout(function(){if(!window.narbReady)document.documentElement.classList.remove('js')},3000)</script>\n")
+        extra = (f'<meta name="theme-color" content="#010517">\n{motion}{fonts}'
                  f'<link rel="stylesheet" href="{self.u("/assets/site.css")}?v={self.ver}">\n{ld}{extra_head}')
+        html_class = ' class="home"' if path == '/' else ''
         return f'''<!doctype html>
-<html lang="en">
+<html lang="en"{html_class}>
 <head>
 {self.head(path, title, description, extra=extra, **kw)}</head>
 <body>
@@ -138,8 +161,9 @@ class Site:
 </html>
 '''
 
-    def wordmark(self, dark):
-        f = 'media/narb-wordmark-dark.png' if dark else 'media/narb-wordmark.png'
+    def wordmark(self, on_light):
+        # The original logo: navy "n", white "arb." On light headers the white letters become ink.
+        f = 'media/narb-wordmark-ink.png' if on_light else 'media/narb-wordmark.png'
         w, h = image_size(f)
         return f'<img src="{self.media(f)}" alt="narb" width="{w}" height="{h}">'
 
@@ -148,30 +172,29 @@ class Site:
         cls = 'site-header on-media' if home else 'site-header' + (' on-dark' if dark else '')
         return f'''<header class="{cls}">
   <div class="wrap header-row">
-    <a class="brand" href="{self.u('/')}" aria-label="narb, home">{self.wordmark(False)}</a>
-    <nav class="main-nav" aria-label="Main">{nav}</nav>
+    <a class="brand" href="{self.u('/')}" aria-label="narb, home">{self.wordmark(on_light=not (home or dark))}</a>
+    <nav class="main-nav" aria-label="Main">{nav}</nav>{self.pill(*C.HERO['button'], 'hdr-pill') if home else ''}
   </div>
 </header>'''
 
     def footer(self, home):
         links = ''.join(f'<li><a href="{esc(self.u(href))}">{esc(label)}</a></li>' for label, href in C.FOOTER_LINKS)
-        legal = ''.join(f'<a href="{esc(self.u(href))}">{esc(label)}</a>' for label, href in C.LEGAL_LINKS)
         address = '<br>'.join(esc(line) for line in C.ADDRESS)
         return f'''<footer class="site-footer" id="contact">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><a href="{self.u('/')}" aria-label="narb, home">{self.wordmark(True)}</a></div>
+    <div class="footer-brand"><a href="{self.u('/')}" aria-label="narb, home">{self.wordmark(on_light=False)}</a></div>
     <nav class="footer-nav" aria-label="Footer"><ul>{links}</ul></nav>
     <div class="footer-contact">
       <h2 class="footer-title">{esc(C.CONTACT['title'])}</h2>
       <div class="footer-cols">
-        <div><h3>Address</h3><p>{esc(C.COMPANY)}<br>{address}</p></div>
+        <div><h3>Address</h3><p class="footer-address">{address}</p></div>
         <div><h3>Contact</h3><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a><br><a href="{C.LINKEDIN}">LinkedIn</a></p></div>
       </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
-    <p>© {date.today().year} {esc(C.COMPANY)}. All rights reserved.</p>
-    <p class="footer-legal">{legal}</p>
+  <div class="footer-bottom">
+    <p class="clock" data-clock="{esc(C.CLOCK['timezone'])}" hidden>{esc(C.CLOCK['city'])} <time></time></p>
+    <p class="copyright">©{date.today().year} narb All Rights Reserved</p>
   </div>
 </footer>'''
 
@@ -182,33 +205,32 @@ class Site:
 
     def home(self):
         H, I = C.HERO, C.INTRO
-        cards = ''.join(f'<p class="glass dots">{esc(t)}</p>' for t in H['cards'])
-        buttons = ''.join(self.pill(label, href, '' if i == 0 else 'pill-glass') for i, (label, href) in enumerate(H['buttons']))
         logos = ''
-        for L in C.LOGOS:
+        for i, L in enumerate(C.LOGOS):
             w, h = image_size(L['file'])
-            logos += (f'<li><a href="{esc(L["href"])}"><img src="{self.media(L["file"])}" alt="{esc(L["name"])}" '
-                      f'width="{w}" height="{h}" loading="lazy" decoding="async"></a></li>')
-        paras = ''.join(f'<p>{esc(p)}</p>' for p in I['paragraphs'])
-        stats = ''.join(f'<li><span class="stat-num">{esc(n)}</span><span class="stat-label">{esc(t)}</span></li>' for n, t in I['stats'])
+            logos += (f'<li data-reveal style="--d:{60 * i}ms"><a href="{esc(L["href"])}"><img src="{self.media(L["file"])}" '
+                      f'alt="{esc(L["name"])}" width="{L["width"]}" height="{round(L["width"] * h / w)}" loading="lazy" '
+                      f'decoding="async"></a></li>')
+        paras = ''.join(f'<p data-reveal style="--d:{80 * i}ms">{esc(p)}</p>' for i, p in enumerate(I['paragraphs']))
+        stats = ''.join(f'<li data-reveal style="--d:{90 * i}ms"><span class="stat-num"><span class="count" aria-hidden="true">'
+                        f'{esc(n)}</span><span class="sr">{esc(n)}</span></span><span class="stat-label">{esc(t)}</span></li>'
+                        for i, (n, t) in enumerate(I['stats']))
         platforms = ''
-        for P in C.PLATFORMS:
-            if P['icon'].endswith('.svg'):
-                icon = f'<img src="{self.media(P["icon"])}" alt="" width="96" height="96" loading="lazy" decoding="async">'
-            else:
-                w, h = image_size(P['icon'])
-                icon = f'<img src="{self.media(P["icon"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
-            platforms += f'''<li><a class="platform dots" href="{esc(self.u(P['href']))}">
-  <span class="platform-head"><span class="platform-name">{esc(P['name'])}<sup>™</sup></span>{ICON_ARROW_RIGHT}</span>
-  <span class="platform-art icon-{P['icon_size']}">{icon}</span>
-  <span class="platform-body"><span class="platform-text">{esc(P['text'])}</span>
-  <span class="tags" role="list">{''.join(f'<span role="listitem">{esc(t)}</span>' for t in P['tags'])}</span>
-  <span class="platform-site">{esc(P['site'])}</span></span>
+        for i, P in enumerate(C.PLATFORMS):
+            w, h = image_size(P['icon'])
+            iw = P['icon_width']
+            icon = (f'<img src="{self.media(P["icon"])}" alt="" width="{iw}" height="{round(iw * h / w)}" '
+                    f'style="width:{iw}px" loading="lazy" decoding="async">')
+            platforms += f'''<li data-reveal style="--d:{80 * (i % 3)}ms"><a class="platform dots sh-tile" href="{esc(self.u(P['href']))}">
+  <span class="platform-head"><span class="platform-name">{esc(P['name'])}™</span>{ICON_ARROW_RIGHT}</span>
+  <span class="platform-art">{icon}</span>
+  <span class="sh-foot"><span class="sh-text">{esc(P['text'])}</span><span class="sh-status">{esc(P['status'])}</span></span>
 </a></li>'''
         news = ''
-        for N in C.NEWS:
+        for i, N in enumerate(C.NEWS):
             w, h = image_size(N['image'])
-            news += f'''<li class="news-card">
+            lead = ' sh-feature' if i == 0 else ' sh-second' if i == 1 else ''
+            news += f'''<li class="news-card{lead}" data-reveal style="--d:{60 * (i % 4)}ms">
   <img src="{self.media(N['image'])}" alt="{esc(N['alt'])}" width="{w}" height="{h}" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">{esc(N['date'])}</p>
@@ -218,19 +240,30 @@ class Site:
   </div>
 </li>'''
         P, NI = C.PLATFORMS_INTRO, C.NEWS_INTRO
+        N0 = C.NEWS[0]
+        lw, lh = image_size(N0['image'])
+        latest = f'''<a class="glass dots latest" href="#news">
+  <img src="{self.media(N0['image'])}" alt="" width="{lw}" height="{lh}">
+  <span class="latest-body"><span class="latest-kicker">Latest · {esc(N0['date'])}</span><span class="latest-title">{esc(N0['title'])}</span></span>
+  {ICON_ARROW_UP}
+</a>'''
+        # The video starts by itself as the page opens, as on the original site. Visitors who asked
+        # their device for less motion get the still first frame; the round button pauses it for anyone.
+        hold_still = ("<script>(function(v){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)"
+                      "{v.removeAttribute('autoplay');v.autoplay=false;v.pause();}})(document.currentScript.previousElementSibling)</script>")
         body = f'''<section class="hero" aria-labelledby="hero-title">
-  <video class="hero-video" muted loop playsinline preload="none" poster="{self.media('media/hero-poster.webp')}" aria-hidden="true">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="{self.media('media/hero-poster.webp')}" aria-hidden="true">
     <source src="{self.media('media/hero.mp4')}" type="video/mp4">
   </video>
+  {hold_still}
   <div class="hero-shade"></div>
   <div class="wrap hero-inner">
-    <h1 id="hero-title">{esc(H['title'])}</h1>
+    {split_heading('h1', H['title'], 'id="hero-title" class="split hero-title"')}
     <div class="hero-row">
-      <div class="hero-cards">{cards}</div>
-      <div class="hero-actions">{buttons}</div>
+      <div class="hero-actions" data-hero style="--d:.95s">{latest}</div>
     </div>
   </div>
-  <div class="hero-side">
+  <div class="hero-side" data-hero style="--d:1.05s">
     <a class="hero-social" href="{C.LINKEDIN}" aria-label="narb on LinkedIn">{ICON_LINKEDIN}</a>
     <button class="motion-toggle" type="button" hidden aria-label="Pause background video" data-pause="Pause background video" data-play="Play background video">
       <span class="when-playing">{ICON_PAUSE}</span><span class="when-paused">{ICON_PLAY}</span>
@@ -238,31 +271,31 @@ class Site:
   </div>
 </section>
 <section class="logos" aria-label="Programs and partners">
-  <ul class="wrap logo-row">{logos}</ul>
+  <div class="logos-line"><ul class="wrap logo-row">{logos}</ul></div>
 </section>
 <section class="intro" id="about" aria-labelledby="intro-title">
-  <div class="wrap intro-grid">
-    <p class="label">{esc(I['label'])}</p>
-    <h2 id="intro-title">{esc(I['title'])}</h2>
+  <div class="wrap"><div class="intro-inner">
+    <p class="label" data-reveal>{esc(I['label'])}</p>
+    <h2 id="intro-title" data-reveal style="--d:80ms">{esc(I['title'])}</h2>
     <div class="intro-copy">{paras}</div>
-    <div class="intro-action">{self.pill(*I['button'])}</div>
+    <div class="intro-action" data-reveal style="--d:120ms">{self.pill(*I['button'])}</div>
     <ul class="stats">{stats}</ul>
-  </div>
+  </div></div>
 </section>
 <section class="platforms" id="platforms" aria-labelledby="platforms-title">
-  <div class="wrap platforms-grid">
-    <div class="platforms-intro">
-      <p class="label on-dark">{esc(P['label'])}</p>
-      <h2 id="platforms-title">{esc(P['title'])}</h2>
-      <p>{esc(P['text'])}</p>
+  <div class="wrap">
+    <div class="row-head">
+      <div><p class="label on-dark" data-reveal>{esc(P['label'])}</p>
+      {split_heading('h2', P['title'], 'id="platforms-title" class="split"')}</div>
+      <p class="lede" data-reveal style="--d:200ms">{esc(P['text'])}</p>
     </div>
-    <ul class="platform-list">{platforms}</ul>
+    <ul class="sh-grid">{platforms}</ul>
   </div>
 </section>
 <section class="news" id="news" aria-labelledby="news-title">
   <div class="wrap">
-    <p class="label">{esc(NI['label'])}</p>
-    <h2 id="news-title">{esc(NI['title'])}</h2>
+    <p class="label" data-reveal>{esc(NI['label'])}</p>
+    <h2 id="news-title" data-reveal style="--d:80ms">{esc(NI['title'])}</h2>
     <ul class="news-grid">{news}</ul>
   </div>
 </section>'''

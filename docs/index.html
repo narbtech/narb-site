@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,9 +17,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/media/favicon-32.png">
 <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
 <meta name="theme-color" content="#010517">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.narbReady)document.documentElement.classList.remove('js')},3000)</script>
 <link rel="preload" href="/media/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/media/fonts/Geist-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=7889d368">
+<link rel="stylesheet" href="/assets/site.css?v=efc7f11b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "narb", "legalName": "Narb LLC", "url": "https://narb.cc/", "logo": "https://narb.cc/media/apple-touch-icon.png", "email": "support@narb.cc", "address": {"@type": "PostalAddress", "streetAddress": "16192 Coastal Hwy", "addressLocality": "Lewes", "addressRegion": "DE", "postalCode": "19958", "addressCountry": "US"}, "sameAs": ["https://www.linkedin.com/company/narbtechnology"]}</script>
 <link rel="preload" href="/media/hero-poster.webp" as="image" fetchpriority="high">
 </head>
@@ -28,92 +29,84 @@
 <header class="site-header on-media">
   <div class="wrap header-row">
     <a class="brand" href="/" aria-label="narb, home"><img src="/media/narb-wordmark.png" alt="narb" width="480" height="161"></a>
-    <nav class="main-nav" aria-label="Main"><a href="#platforms">Platforms</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+    <nav class="main-nav" aria-label="Main"><a href="#platforms">Platforms</a><a href="#news">News</a><a href="#contact">Contact</a></nav><a class="pill hdr-pill" href="#contact"><span>Get in touch</span><span class="pill-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <video class="hero-video" muted loop playsinline preload="none" poster="/media/hero-poster.webp" aria-hidden="true">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="/media/hero-poster.webp" aria-hidden="true">
     <source src="/media/hero.mp4" type="video/mp4">
   </video>
+  <script>(function(v){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.autoplay=false;v.pause();}})(document.currentScript.previousElementSibling)</script>
   <div class="hero-shade"></div>
   <div class="wrap hero-inner">
-    <h1 id="hero-title">narb builds AI products people actually use.</h1>
+    <h1 id="hero-title" class="split hero-title"><span class="sr">narb builds AI products people actually use.</span><span class="split-text" aria-hidden="true"><span class="w"><span class="c" style="--i:0">n</span><span class="c" style="--i:1">a</span><span class="c" style="--i:2">r</span><span class="c" style="--i:3">b</span></span> <span class="w"><span class="c" style="--i:4">b</span><span class="c" style="--i:5">u</span><span class="c" style="--i:6">i</span><span class="c" style="--i:7">l</span><span class="c" style="--i:8">d</span><span class="c" style="--i:9">s</span></span> <span class="w"><span class="c" style="--i:10">A</span><span class="c" style="--i:11">I</span></span> <span class="w"><span class="c" style="--i:12">p</span><span class="c" style="--i:13">r</span><span class="c" style="--i:14">o</span><span class="c" style="--i:15">d</span><span class="c" style="--i:16">u</span><span class="c" style="--i:17">c</span><span class="c" style="--i:18">t</span><span class="c" style="--i:19">s</span></span> <span class="w"><span class="c" style="--i:20">p</span><span class="c" style="--i:21">e</span><span class="c" style="--i:22">o</span><span class="c" style="--i:23">p</span><span class="c" style="--i:24">l</span><span class="c" style="--i:25">e</span></span> <span class="w"><span class="c" style="--i:26">a</span><span class="c" style="--i:27">c</span><span class="c" style="--i:28">t</span><span class="c" style="--i:29">u</span><span class="c" style="--i:30">a</span><span class="c" style="--i:31">l</span><span class="c" style="--i:32">l</span><span class="c" style="--i:33">y</span></span> <span class="w"><span class="c" style="--i:34">u</span><span class="c" style="--i:35">s</span><span class="c" style="--i:36">e</span><span class="c" style="--i:37">.</span></span></span></h1>
     <div class="hero-row">
-      <div class="hero-cards"><p class="glass dots">We’re a student-founded company shipping real software.</p><p class="glass dots">Classroom AI with teachers in control, a campus habit app, AI-native law firms, and more on the way.</p></div>
-      <div class="hero-actions"><a class="pill" href="#platforms"><span>See our platforms</span><span class="pill-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pill pill-glass" href="mailto:support@narb.cc"><span>Email us</span><span class="pill-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <div class="hero-actions" data-hero style="--d:.95s"><a class="glass dots latest" href="#news">
+  <img src="/media/news/afcea.webp" alt="" width="880" height="494">
+  <span class="latest-body"><span class="latest-kicker">Latest · Dec 2026</span><span class="latest-title">Presenting Nexus at AFCEA Central Maryland</span></span>
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a></div>
     </div>
   </div>
-  <div class="hero-side">
-    <a class="hero-social" href="https://www.linkedin.com/company/narbtechnology" aria-label="narb on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+  <div class="hero-side" data-hero style="--d:1.05s">
+    <a class="hero-social" href="https://www.linkedin.com/company/narbtechnology" aria-label="narb on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.75 10.25v6.5M7.75 7.3v.05M11.25 16.75v-6.5m0 3c0-1.8 1.05-3.1 2.6-3.1 1.55 0 2.4 1.05 2.4 3.05v3.55" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="motion-toggle" type="button" hidden aria-label="Pause background video" data-pause="Pause background video" data-play="Play background video">
       <span class="when-playing"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="when-paused"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg></span>
     </button>
   </div>
 </section>
 <section class="logos" aria-label="Programs and partners">
-  <ul class="wrap logo-row"><li><a href="https://innovate.umd.edu/resources/startupshell"><img src="/media/logos/umd.png" alt="University of Maryland" width="195" height="112" loading="lazy" decoding="async"></a></li><li><a href="https://www.ycombinator.com/companies/erinys"><img src="/media/logos/erinys.png" alt="Erinys" width="433" height="112" loading="lazy" decoding="async"></a></li><li><a href="https://www.northropgrumman.com/who-we-are/business-ventures"><img src="/media/logos/northrop-grumman.png" alt="Northrop Grumman" width="440" height="98" loading="lazy" decoding="async"></a></li><li><a href="https://www.xfoundry.org/mental-health-xperience"><img src="/media/logos/xfoundry.png" alt="xFoundry" width="480" height="65" loading="lazy" decoding="async"></a></li><li><a href="https://www.linkedin.com/posts/fonseca_pfizers-second-annual-ai-festival-week-2025-activity-7399151476243189760-sq9H"><img src="/media/logos/pfizer-ai-festival.png" alt="Pfizer AI Festival" width="272" height="112" loading="lazy" decoding="async"></a></li></ul>
+  <div class="logos-line"><ul class="wrap logo-row"><li data-reveal style="--d:0ms"><a href="https://innovate.umd.edu/resources/startupshell"><img src="/media/logos/umd.png" alt="University of Maryland" width="130" height="74" loading="lazy" decoding="async"></a></li><li data-reveal style="--d:60ms"><a href="https://www.ycombinator.com/companies/erinys"><img src="/media/logos/erinys.png" alt="Erinys" width="155" height="40" loading="lazy" decoding="async"></a></li><li data-reveal style="--d:120ms"><a href="https://www.northropgrumman.com/who-we-are/business-ventures"><img src="/media/logos/northrop-grumman.png" alt="Northrop Grumman" width="165" height="37" loading="lazy" decoding="async"></a></li><li data-reveal style="--d:180ms"><a href="https://www.xfoundry.org/mental-health-xperience"><img src="/media/logos/xfoundry.png" alt="xFoundry" width="165" height="22" loading="lazy" decoding="async"></a></li><li data-reveal style="--d:240ms"><a href="https://www.linkedin.com/posts/fonseca_pfizers-second-annual-ai-festival-week-2025-activity-7399151476243189760-sq9H"><img src="/media/logos/pfizer-ai-festival.png" alt="Pfizer AI Festival" width="167" height="69" loading="lazy" decoding="async"></a></li></ul></div>
 </section>
 <section class="intro" id="about" aria-labelledby="intro-title">
-  <div class="wrap intro-grid">
-    <p class="label">Introduction</p>
-    <h2 id="intro-title">narb is an emerging technology company building human-centered AI products.</h2>
-    <div class="intro-copy"><p>We ship small, useful tools fast, then grow the ones people keep using.</p><p>Our platforms so far span classrooms, campus life, law, infrastructure and athlete finance.</p></div>
-    <div class="intro-action"><a class="pill" href="#platforms"><span>Our platforms</span><span class="pill-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-    <ul class="stats"><li><span class="stat-num">1M+</span><span class="stat-label">prompts served by narbl, our first product</span></li><li><span class="stat-num">6,000+</span><span class="stat-label">monthly users before narbl became Nexus</span></li><li><span class="stat-num">6</span><span class="stat-label">platforms built or in development</span></li></ul>
-  </div>
+  <div class="wrap"><div class="intro-inner">
+    <p class="label" data-reveal>Introduction</p>
+    <h2 id="intro-title" data-reveal style="--d:80ms">narb is an emerging technology company building human-centered AI products.</h2>
+    <div class="intro-copy"><p data-reveal style="--d:0ms">We ship small, useful tools fast, then grow the ones people keep using.</p><p data-reveal style="--d:80ms">Our platforms so far span classrooms, campus life, law, infrastructure and athlete finance.</p></div>
+    <div class="intro-action" data-reveal style="--d:120ms"><a class="pill" href="#platforms"><span>Our Platforms</span><span class="pill-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    <ul class="stats"><li data-reveal style="--d:0ms"><span class="stat-num"><span class="count" aria-hidden="true">1M+</span><span class="sr">1M+</span></span><span class="stat-label">prompts served by narbl, our first product</span></li><li data-reveal style="--d:90ms"><span class="stat-num"><span class="count" aria-hidden="true">6,000+</span><span class="sr">6,000+</span></span><span class="stat-label">monthly users before narbl became Nexus</span></li><li data-reveal style="--d:180ms"><span class="stat-num"><span class="count" aria-hidden="true">6</span><span class="sr">6</span></span><span class="stat-label">platforms built or in development</span></li></ul>
+  </div></div>
 </section>
 <section class="platforms" id="platforms" aria-labelledby="platforms-title">
-  <div class="wrap platforms-grid">
-    <div class="platforms-intro">
-      <p class="label on-dark">Our technology</p>
-      <h2 id="platforms-title">Our platforms</h2>
-      <p>Each platform below solves one real problem. Tap through to see them.</p>
+  <div class="wrap">
+    <div class="row-head">
+      <div><p class="label on-dark" data-reveal>Our Technology</p>
+      <h2 id="platforms-title" class="split"><span class="sr">Our Platforms</span><span class="split-text" aria-hidden="true"><span class="w"><span class="c" style="--i:0">O</span><span class="c" style="--i:1">u</span><span class="c" style="--i:2">r</span></span> <span class="w"><span class="c" style="--i:3">P</span><span class="c" style="--i:4">l</span><span class="c" style="--i:5">a</span><span class="c" style="--i:6">t</span><span class="c" style="--i:7">f</span><span class="c" style="--i:8">o</span><span class="c" style="--i:9">r</span><span class="c" style="--i:10">m</span><span class="c" style="--i:11">s</span></span></span></h2></div>
+      <p class="lede" data-reveal style="--d:200ms">Each platform below solves one real problem. Tap through to see them.</p>
     </div>
-    <ul class="platform-list"><li><a class="platform dots" href="https://trynexus.cc/">
-  <span class="platform-head"><span class="platform-name">Nexus<sup>™</sup></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="platform-art icon-wide"><img src="/media/platforms/nexus.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
-  <span class="platform-body"><span class="platform-text">Shows teachers how homework was actually done, whether students can explain it, and where their class is struggling.</span>
-  <span class="tags" role="list"><span role="listitem">Free six-week school pilots</span></span>
-  <span class="platform-site">trynexus.cc</span></span>
-</a></li><li><a class="platform dots" href="https://notestudo.com/">
-  <span class="platform-head"><span class="platform-name">NoTestudo<sup>™</sup></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="platform-art icon-app"><img src="/media/platforms/notestudo.png" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
-  <span class="platform-body"><span class="platform-text">A free iPhone app, made at UMD, that counts your visits to the places you choose toward weekly goals.</span>
-  <span class="tags" role="list"><span role="listitem">On the App Store</span><span role="listitem">Campus pilot with xFoundry and Oura</span></span>
-  <span class="platform-site">notestudo.com</span></span>
-</a></li><li><a class="platform dots" href="https://starlarp.com/">
-  <span class="platform-head"><span class="platform-name">StarLarp<sup>™</sup></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="platform-art icon-square"><img src="/media/platforms/starlarp.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
-  <span class="platform-body"><span class="platform-text">A one-minute daily check-in turns sleep, food, fitness, mind and money into quests, with an AI crew to help.</span>
-  <span class="tags" role="list"><span role="listitem">Free plan</span></span>
-  <span class="platform-site">starlarp.com</span></span>
-</a></li><li><a class="platform dots" href="https://www.erinys.ai/">
-  <span class="platform-head"><span class="platform-name">Erinys<sup>™</sup></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="platform-art icon-wide"><img src="/media/platforms/erinys.png" alt="" width="136" height="72" loading="lazy" decoding="async"></span>
-  <span class="platform-body"><span class="platform-text">Launches and operates AI-native law firms.</span>
-  <span class="tags" role="list"><span role="listitem">Y Combinator, Spring 2026</span></span>
-  <span class="platform-site">erinys.ai</span></span>
-</a></li><li><a class="platform dots" href="https://baltimoredynamics.com/">
-  <span class="platform-head"><span class="platform-name">Baltimore Dynamics<sup>™</sup></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="platform-art icon-square"><img src="/media/platforms/baltimore-dynamics.svg" alt="" width="96" height="96" loading="lazy" decoding="async"></span>
-  <span class="platform-body"><span class="platform-text">Rovers for the pipes under the street, and aircraft that put water on fires.</span>
-  <span class="tags" role="list"><span role="listitem">Backed by Northrop Grumman and Mr. Trash Wheel</span></span>
-  <span class="platform-site">baltimoredynamics.com</span></span>
-</a></li><li><a class="platform dots" href="/surety">
-  <span class="platform-head"><span class="platform-name">Surety<sup>™</sup></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="platform-art icon-logo"><img src="/media/platforms/surety.png" alt="" width="324" height="144" loading="lazy" decoding="async"></span>
-  <span class="platform-body"><span class="platform-text">Athlete financial case files and a practical field guide to trusts, ownership, oversight and life after sport.</span>
-  <span class="tags" role="list"><span role="listitem">Concept</span><span role="listitem">Waitlist open</span></span>
-  <span class="platform-site">narb.cc/surety</span></span>
+    <ul class="sh-grid"><li data-reveal style="--d:0ms"><a class="platform dots sh-tile" href="https://www.erinys.ai/">
+  <span class="platform-head"><span class="platform-name">Erinys™</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="platform-art"><img src="/media/platforms/erinys.png" alt="" width="146" height="77" style="width:146px" loading="lazy" decoding="async"></span>
+  <span class="sh-foot"><span class="sh-text">Launches and operates AI-native law firms.</span><span class="sh-status">Y Combinator, Spring 2026</span></span>
+</a></li><li data-reveal style="--d:80ms"><a class="platform dots sh-tile" href="https://trynexus.cc/">
+  <span class="platform-head"><span class="platform-name">Nexus™</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="platform-art"><img src="/media/platforms/nexus.svg" alt="" width="214" height="181" style="width:214px" loading="lazy" decoding="async"></span>
+  <span class="sh-foot"><span class="sh-text">Shows teachers how homework was done and where their class is struggling.</span><span class="sh-status">Free six-week school pilots</span></span>
+</a></li><li data-reveal style="--d:160ms"><a class="platform dots sh-tile" href="https://notestudo.com/">
+  <span class="platform-head"><span class="platform-name">NoTestudo™</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="platform-art"><img src="/media/platforms/notestudo.webp" alt="" width="214" height="214" style="width:214px" loading="lazy" decoding="async"></span>
+  <span class="sh-foot"><span class="sh-text">A free iPhone app from UMD that counts visits to the places you choose toward weekly goals.</span><span class="sh-status">Campus pilot with xFoundry and Oura</span></span>
+</a></li><li data-reveal style="--d:0ms"><a class="platform dots sh-tile" href="/surety">
+  <span class="platform-head"><span class="platform-name">Surety™</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="platform-art"><img src="/media/platforms/surety.png" alt="" width="214" height="83" style="width:214px" loading="lazy" decoding="async"></span>
+  <span class="sh-foot"><span class="sh-text">Athlete financial case files and a field guide to life after sport.</span><span class="sh-status">Concept, waitlist open</span></span>
+</a></li><li data-reveal style="--d:80ms"><a class="platform dots sh-tile" href="https://baltimoredynamics.com/">
+  <span class="platform-head"><span class="platform-name">Baltimore Dynamics™</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="platform-art"><img src="/media/platforms/baltimore-dynamics.svg" alt="" width="214" height="214" style="width:214px" loading="lazy" decoding="async"></span>
+  <span class="sh-foot"><span class="sh-text">Rovers for the pipes under the street, and aircraft that put water on fires.</span><span class="sh-status">Backed by Northrop Grumman and Mr. Trash Wheel</span></span>
+</a></li><li data-reveal style="--d:160ms"><a class="platform dots sh-tile" href="https://starlarp.com/">
+  <span class="platform-head"><span class="platform-name">StarLarp™</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="platform-art"><img src="/media/platforms/starlarp.svg" alt="" width="214" height="214" style="width:214px" loading="lazy" decoding="async"></span>
+  <span class="sh-foot"><span class="sh-text">A one-minute daily check-in turns your day into quests, with an AI crew to help.</span><span class="sh-status">Free plan</span></span>
 </a></li></ul>
   </div>
 </section>
 <section class="news" id="news" aria-labelledby="news-title">
   <div class="wrap">
-    <p class="label">News</p>
-    <h2 id="news-title">What we’ve been up to</h2>
-    <ul class="news-grid"><li class="news-card">
+    <p class="label" data-reveal>News</p>
+    <h2 id="news-title" data-reveal style="--d:80ms">What we’ve been up to</h2>
+    <ul class="news-grid"><li class="news-card sh-feature" data-reveal style="--d:0ms">
   <img src="/media/news/afcea.webp" alt="Student presenters with AFCEA Central Maryland chapter members on stage at the December luncheon." width="880" height="494" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">Dec 2026</p>
@@ -121,7 +114,7 @@
     <p>Our team presented Nexus, AI for classrooms with teachers in control, at the chapter’s December luncheon.</p>
     <p class="news-link" aria-hidden="true">LinkedIn <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   </div>
-</li><li class="news-card">
+</li><li class="news-card sh-second" data-reveal style="--d:60ms">
   <img src="/media/news/starlarp.webp" alt="StarLarp banner: Your own AI crew. Watch them get it done." width="880" height="550" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">Nov 2026</p>
@@ -129,7 +122,7 @@
     <p>Our newest platform turns a one-minute daily check-in into quests, with an AI crew that helps you get them done.</p>
     <p class="news-link" aria-hidden="true">starlarp.com <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   </div>
-</li><li class="news-card">
+</li><li class="news-card" data-reveal style="--d:120ms">
   <img src="/media/news/notestudo.webp" alt="Two NoTestudo iPhone screens: weekly goal progress and the History map." width="880" height="550" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">Oct 2026</p>
@@ -137,7 +130,7 @@
     <p>After winning the MHX Oura Ring Challenge, our campus pilot with xFoundry and Oura runs through January 2027.</p>
     <p class="news-link" aria-hidden="true">notestudo.com <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   </div>
-</li><li class="news-card">
+</li><li class="news-card" data-reveal style="--d:180ms">
   <img src="/media/news/idea-factory.webp" alt="Speakers on stage at the launch of the Clark School’s Idea Factory." width="880" height="660" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">Oct 2026</p>
@@ -145,7 +138,7 @@
     <p>A narb co-founder represented xFoundry at the launch of the Clark School’s Idea Factory.</p>
     <p class="news-link" aria-hidden="true">Read the story <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   </div>
-</li><li class="news-card">
+</li><li class="news-card" data-reveal style="--d:0ms">
   <img src="/media/news/game-day.webp" alt="The NoTestudo pilot team in xFoundry’s suite at the Maryland–UCLA game." width="880" height="495" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">Sep 2026</p>
@@ -153,8 +146,8 @@
     <p>xFoundry hosted our NoTestudo pilot team in its suite for the Maryland–UCLA game.</p>
     <p class="news-link" aria-hidden="true">LinkedIn <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   </div>
-</li><li class="news-card">
-  <img src="/media/news/erinys-yc.webp" alt="The Erinys team outside Y Combinator in San Francisco." width="880" height="566" loading="lazy" decoding="async">
+</li><li class="news-card" data-reveal style="--d:60ms">
+  <img src="/media/news/erinys.webp" alt="A stone statue’s open hand holding a glowing tablet, from the Erinys website." width="880" height="550" loading="lazy" decoding="async">
   <div class="news-body">
     <p class="news-date">Spring 2026</p>
     <h3><a href="https://www.ycombinator.com/companies/erinys">Erinys joins Y Combinator</a></h3>
@@ -167,21 +160,21 @@
 </main>
 <footer class="site-footer" id="contact">
   <div class="wrap footer-grid">
-    <div class="footer-brand"><a href="/" aria-label="narb, home"><img src="/media/narb-wordmark-dark.png" alt="narb" width="480" height="161"></a></div>
+    <div class="footer-brand"><a href="/" aria-label="narb, home"><img src="/media/narb-wordmark.png" alt="narb" width="480" height="161"></a></div>
     <nav class="footer-nav" aria-label="Footer"><ul><li><a href="/">Home</a></li><li><a href="/#platforms">Platforms</a></li><li><a href="/#news">News</a></li><li><a href="/surety">Surety</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul></nav>
     <div class="footer-contact">
       <h2 class="footer-title">Contact us to explore partnerships, collaborations, or simply to say hello.</h2>
       <div class="footer-cols">
-        <div><h3>Address</h3><p>Narb LLC<br>16192 Coastal Hwy<br>Lewes, DE 19958</p></div>
+        <div><h3>Address</h3><p class="footer-address">16192 Coastal Hwy<br>Lewes, DE 19958</p></div>
         <div><h3>Contact</h3><p><a href="mailto:support@narb.cc">support@narb.cc</a><br><a href="https://www.linkedin.com/company/narbtechnology">LinkedIn</a></p></div>
       </div>
     </div>
   </div>
-  <div class="wrap footer-bottom">
-    <p>© 2026 Narb LLC. All rights reserved.</p>
-    <p class="footer-legal"><a href="https://trynexus.cc/privacy">Nexus privacy</a><a href="https://trynexus.cc/terms">Nexus terms</a><a href="/disclaimer">Disclaimer</a></p>
+  <div class="footer-bottom">
+    <p class="clock" data-clock="America/Los_Angeles" hidden>San Francisco <time></time></p>
+    <p class="copyright">©2026 narb All Rights Reserved</p>
   </div>
 </footer>
-<script src="/assets/site.js?v=7889d368" defer></script>
+<script src="/assets/site.js?v=efc7f11b" defer></script>
 </body>
 </html>

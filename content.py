@@ -17,24 +17,21 @@ NAV = [('Platforms', '#platforms'), ('News', '#news'), ('Contact', '#contact')]
 
 HERO = {
     'title': 'narb builds AI products people actually use.',
-    'cards': [
-        'We’re a student-founded company shipping real software.',
-        'Classroom AI with teachers in control, a campus habit app, AI-native law firms, and more on the way.',
-    ],
-    'buttons': [('See our platforms', '#platforms'), ('Email us', 'mailto:' + EMAIL)],
+    'button': ('Get in touch', '#contact'),   # the button in the header; the hero shows the latest news item
 }
 
 # The row of logos under the hero. Each one links to the program or partner page.
+# width: how wide the logo shows on a desktop screen, in pixels (the sizes of the original site).
 LOGOS = [
-    {'name': 'University of Maryland', 'file': 'media/logos/umd.png',
+    {'name': 'University of Maryland', 'file': 'media/logos/umd.png', 'width': 130,
      'href': 'https://innovate.umd.edu/resources/startupshell'},
-    {'name': 'Erinys', 'file': 'media/logos/erinys.png',
+    {'name': 'Erinys', 'file': 'media/logos/erinys.png', 'width': 155,
      'href': 'https://www.ycombinator.com/companies/erinys'},
-    {'name': 'Northrop Grumman', 'file': 'media/logos/northrop-grumman.png',
+    {'name': 'Northrop Grumman', 'file': 'media/logos/northrop-grumman.png', 'width': 165,
      'href': 'https://www.northropgrumman.com/who-we-are/business-ventures'},
-    {'name': 'xFoundry', 'file': 'media/logos/xfoundry.png',
+    {'name': 'xFoundry', 'file': 'media/logos/xfoundry.png', 'width': 165,
      'href': 'https://www.xfoundry.org/mental-health-xperience'},
-    {'name': 'Pfizer AI Festival', 'file': 'media/logos/pfizer-ai-festival.png',
+    {'name': 'Pfizer AI Festival', 'file': 'media/logos/pfizer-ai-festival.png', 'width': 167,
      'href': 'https://www.linkedin.com/posts/fonseca_pfizers-second-annual-ai-festival-week-2025-activity-7399151476243189760-sq9H'},
 ]
 
@@ -50,45 +47,43 @@ INTRO = {
         ('6,000+', 'monthly users before narbl became Nexus'),
         ('6', 'platforms built or in development'),
     ],
-    'button': ('Our platforms', '#platforms'),
+    'button': ('Our Platforms', '#platforms'),
 }
 
 PLATFORMS_INTRO = {
-    'label': 'Our technology',
-    'title': 'Our platforms',
+    'label': 'Our Technology',
+    'title': 'Our Platforms',
     'text': 'Each platform below solves one real problem. Tap through to see them.',
 }
 
-# icon: a file in media/platforms. tags: short status notes shown under the text.
+# In the original order of the site.
+# icon: a file in media/platforms. icon_width: how wide the icon shows in a 336-pixel tile.
+# text and status: shown under each tile.
 PLATFORMS = [
-    {'name': 'Nexus', 'href': 'https://trynexus.cc/', 'site': 'trynexus.cc',
-     'icon': 'media/platforms/nexus.svg', 'icon_size': 'wide',
-     'text': 'Shows teachers how homework was actually done, whether students can explain it, '
-             'and where their class is struggling.',
-     'tags': ['Free six-week school pilots']},
-    {'name': 'NoTestudo', 'href': 'https://notestudo.com/', 'site': 'notestudo.com',
-     'icon': 'media/platforms/notestudo.png', 'icon_size': 'app',
-     'text': 'A free iPhone app, made at UMD, that counts your visits to the places you choose '
-             'toward weekly goals.',
-     'tags': ['On the App Store', 'Campus pilot with xFoundry and Oura']},
-    {'name': 'StarLarp', 'href': 'https://starlarp.com/', 'site': 'starlarp.com',
-     'icon': 'media/platforms/starlarp.svg', 'icon_size': 'square',
-     'text': 'A one-minute daily check-in turns sleep, food, fitness, mind and money into quests, '
-             'with an AI crew to help.',
-     'tags': ['Free plan']},
-    {'name': 'Erinys', 'href': 'https://www.erinys.ai/', 'site': 'erinys.ai',
-     'icon': 'media/platforms/erinys.png', 'icon_size': 'wide',
+    {'name': 'Erinys', 'href': 'https://www.erinys.ai/',
+     'icon': 'media/platforms/erinys.png', 'icon_width': 146,
      'text': 'Launches and operates AI-native law firms.',
-     'tags': ['Y Combinator, Spring 2026']},
-    {'name': 'Baltimore Dynamics', 'href': 'https://baltimoredynamics.com/', 'site': 'baltimoredynamics.com',
-     'icon': 'media/platforms/baltimore-dynamics.svg', 'icon_size': 'square',
+     'status': 'Y Combinator, Spring 2026'},
+    {'name': 'Nexus', 'href': 'https://trynexus.cc/',
+     'icon': 'media/platforms/nexus.svg', 'icon_width': 214,
+     'text': 'Shows teachers how homework was done and where their class is struggling.',
+     'status': 'Free six-week school pilots'},
+    {'name': 'NoTestudo', 'href': 'https://notestudo.com/',
+     'icon': 'media/platforms/notestudo.webp', 'icon_width': 214,
+     'text': 'A free iPhone app from UMD that counts visits to the places you choose toward weekly goals.',
+     'status': 'Campus pilot with xFoundry and Oura'},
+    {'name': 'Surety', 'href': '/surety',
+     'icon': 'media/platforms/surety.png', 'icon_width': 214,
+     'text': 'Athlete financial case files and a field guide to life after sport.',
+     'status': 'Concept, waitlist open'},
+    {'name': 'Baltimore Dynamics', 'href': 'https://baltimoredynamics.com/',
+     'icon': 'media/platforms/baltimore-dynamics.svg', 'icon_width': 214,
      'text': 'Rovers for the pipes under the street, and aircraft that put water on fires.',
-     'tags': ['Backed by Northrop Grumman and Mr. Trash Wheel']},
-    {'name': 'Surety', 'href': '/surety', 'site': 'narb.cc/surety',
-     'icon': 'media/platforms/surety.png', 'icon_size': 'logo',
-     'text': 'Athlete financial case files and a practical field guide to trusts, ownership, '
-             'oversight and life after sport.',
-     'tags': ['Concept', 'Waitlist open']},
+     'status': 'Backed by Northrop Grumman and Mr. Trash Wheel'},
+    {'name': 'StarLarp', 'href': 'https://starlarp.com/',
+     'icon': 'media/platforms/starlarp.svg', 'icon_width': 214,
+     'text': 'A one-minute daily check-in turns your day into quests, with an AI crew to help.',
+     'status': 'Free plan'},
 ]
 
 NEWS_INTRO = {'label': 'News', 'title': 'What we’ve been up to'}
@@ -122,8 +117,8 @@ NEWS = [
      'link': 'LinkedIn'},
     {'date': 'Spring 2026', 'title': 'Erinys joins Y Combinator',
      'text': 'Erinys, which launches and operates AI-native law firms, is in Y Combinator’s Spring 2026 batch.',
-     'image': 'media/news/erinys-yc.webp',
-     'alt': 'The Erinys team outside Y Combinator in San Francisco.',
+     'image': 'media/news/erinys.webp',
+     'alt': 'A stone statue’s open hand holding a glowing tablet, from the Erinys website.',
      'href': 'https://www.ycombinator.com/companies/erinys', 'link': 'Y Combinator'},
 ]
 
@@ -134,8 +129,8 @@ CONTACT = {
 FOOTER_LINKS = [('Home', '/'), ('Platforms', '/#platforms'), ('News', '/#news'), ('Surety', '/surety'),
                 ('Disclaimer', '/disclaimer')]
 
-LEGAL_LINKS = [('Nexus privacy', 'https://trynexus.cc/privacy'), ('Nexus terms', 'https://trynexus.cc/terms'),
-               ('Disclaimer', '/disclaimer')]
+# The live clock at the bottom of every page, as on the original site.
+CLOCK = {'city': 'San Francisco', 'timezone': 'America/Los_Angeles'}
 
 # Old Framer pages that now live on another site. Each one forwards visitors there.
 REDIRECTS = {
